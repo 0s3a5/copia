@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: dateo
+      POSTGRES_PASSWORD: "miEngSOHEIZDyyn0QlNgSsQ4iNd9bdkk"
+    volumes:
+      - dateo_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "ChI7_u6nhg76FiXdBiESnWWHazA0A6Kn"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: dateo_test
+      POSTGRES_PASSWORD: "qSmgRxqIk6M22-7LSdlU7-Pm4sJLP9k0"
+    volumes:
+      - dateo_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "9_2vNFxDFnQVKGpcb8lvAtCgnwrM520p"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  dateo_data:
+  dateo_test_data:

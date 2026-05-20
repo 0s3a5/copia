@@ -1,0 +1,6 @@
+class: SearchResult
+fields:
+  productoNombre: String
+  tiendaNombre: String
+  precio: int
+  productoId: String
